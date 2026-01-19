@@ -1,4 +1,5 @@
-# MagicDNs con Tailscale y cerrificados HTTPS
+
+c# MagicDNs con Tailscale y cerrificados HTTPS
 
 Obejetivo: pasar de entrer a mi web por tailscale 100.x.x.x a http://NOMBRE-SERVIDOR-WEB
 
@@ -40,15 +41,15 @@ Esto genera dos archivos
 	ubuntu-server.key
 
 normalmente en: /var/lib/tailscale/certs/
-
+copia el .cert a a: /etc/ssl/certs y el .key a /etc/ssl/private , porque asi no hay lios de permisos
 dentro
 
 <VirtualHost *:443>
     ServerName NOMBRE-SERVIDOR.TAILNAME.ts.net
 
     SSLEngine on
-    SSLCertificateFile /var/lib/tailscale/certs/ubuntu-server.crt
-    SSLCertificateKeyFile /var/lib/tailscale/certs/ubuntu-server.key
+    SSLCertificateFile /etc/ssl/certs/ubuntu-server.crt
+    SSLCertificateKeyFile /etc/ssl/private/ubuntu-server.key
 
     DocumentRoot /var/www/WEB/html
 
@@ -58,10 +59,20 @@ dentro
     </Directory>
 </VirtualHost>
 
+* Cambia en VirtualHost: *80:
+En vez de Document root, pon: Redirect Permanent / https://NOMBRE-SERVIDOR.TAILNAME.ts.net
 
 4) Activar SSL y el sitio
 
-sudo a2enmod ssl
+primero: sudo a2enmod ssl
+(habilitar modulo ssl)
+
+probar si va bien:
+sudo apache2ctl configtest
+
+sudo a2ensite web.conf
+sudo systemctl reload apache2
+
 sudo a2ensite ubuntu-server-ssl.conf
 sudo systemctl reload apache2
 --
