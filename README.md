@@ -25,7 +25,7 @@ Obejetivo: pasar de entrer a mi web por tailscale 100.x.x.x a http://NOMBRE-SERV
 
 2) Generar vertificsdo en el servidor web
 
-	sudo tailscale cert NOMBRE-SERVIDOR
+	sudo tailscale cert NOMBRE-SERVIDOR.TAILNAME.ts.net
 
 (Genera cerificsdos para NOMBRE-SERVIDOR.TAILNAME.ts.net)
 
